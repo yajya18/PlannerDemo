@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Planner</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f7f8fa;
+            padding: 40px;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2e6cf6;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background: #2e6cf6;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1c4fd6;
+        }
+
+        .result-box {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            background: #e9f3ff;
+            border: 1px solid #bcdcff;
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+            color: #2e6cf6;
+        }
+
+        .result-item {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>💰 Financial Planner</h1>
+
+    <form id="financeForm">
+        <label>Monthly Income (₹)</label>
+        <input type="number" id="income" required>
+
+        <label>Monthly Expenses (₹)</label>
+        <input type="number" id="expenses" required>
+
+        <label>Credit Score</label>
+        <input type="number" id="credit_score" min="300" max="850" required>
+
+        <label>Debt-to-Income Ratio (0 - 1)</label>
+        <input type="number" id="dti" step="0.01" min="0" max="1" required>
+
+        <label>Goal Amount (₹)</label>
+        <input type="number" id="goal_amount" required>
+
+        <label>Goal Duration (months)</label>
+        <input type="number" id="goal_duration" required>
+
+        <label>Risk Profile</label>
+        <select id="risk_profile">
+            <option value="conservative">Conservative</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="aggressive">Aggressive</option>
+        </select>
+
+        <button type="submit">Calculate Plan</button>
+    </form>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Your App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f7fff9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .register-container {
+            background: linear-gradient(135deg, #ffffff 0%, #fdfffe 100%);
+            border-radius: 20px;
+            box-shadow: 
+                0 4px 16px rgba(6, 78, 59, 0.08),
+                0 16px 48px rgba(6, 78, 59, 0.06);
+            width: 100%;
+            max-width: 480px;
+            padding: 48px 40px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(230, 244, 234, 0.8);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #16a34a 0%, #34d399 50%, #10b981 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Custom scrollbar */
+        .register-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .register-container::-webkit-scrollbar-track {
+            background: #f0fdf4;
+            border-radius: 10px;
+        }
+
+        .register-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #16a34a 0%, #34d399 100%);
+            border-radius: 10px;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-dot {
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #16a34a 0%, #34d399 100%);
+            box-shadow: 
+                0 0 0 8px rgba(232, 247, 238, 0.5),
+                0 8px 24px rgba(22, 163, 74, 0.3);
+            display: inline-block;
+            margin-bottom: 16px;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 0 8px rgba(232, 247, 238, 0.5),
+                    0 8px 24px rgba(22, 163, 74, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 0 8px rgba(232, 247, 238, 0.8),
+                    0 8px 32px rgba(22, 163, 74, 0.5);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #476a58;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            color: #065f46;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        label .required {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e6f4ea;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #064e3b;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #34d399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #16a34a;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: #059669;
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .helptext {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .password-requirements {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+            background: #f0fdf4;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #34d399;
+        }
+
+        .password-requirements ul {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .password-requirements li {
+            margin-bottom: 4px;
+            color: #065f46;
+        }
+
+        .errorlist {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .errorlist li {
+            color: #dc2626;
+            font-size: 13px;
+            background: #fef2f2;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #dc2626;
+            margin-bottom: 4px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            margin-top: 8px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e6f4ea;
+        }
+
+        .form-footer a {
+            color: #059669;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #16a34a;
+            text-decoration: underline;
+        }
+
+        .form-footer p {
+            color: #476a58;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* Django messages styling */
+        .messages {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .messages li {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .messages .success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 3px solid #10b981;
+        }
+
+        .messages .error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left: 3px solid #dc2626;
+        }
+
+        .messages .info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* Features list */
+        .features {
+            background: linear-gradient(135deg, #f0fdf4 0%, #e8f7ee 100%);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            border: 1px solid #d1fae5;
+        }
+
+        .features h3 {
+            color: #065f46;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #476a58;
+            font-size: 13px;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            height: 4px;
+            background: #e6f4ea;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .password-strength.active {
+            display: block;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { width: 33%; background: #dc2626; }
+        .strength-medium { width: 66%; background: #f59e0b; }
+        .strength-strong { width: 100%; background: #10b981; }
+
+        .strength-text {
+            font-size: 12px;
+            margin-top: 4px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .strength-text.active {
+            display: block;
+        }
+
+        .strength-text.weak { color: #dc2626; }
+        .strength-text.medium { color: #f59e0b; }
+        .strength-text.strong { color: #10b981; }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo-container">
+            <div class="logo-dot"></div>
+            <h1>Create Account</h1>
+            <p class="subtitle">Join us today and get started</p>
+        </div>
+
+        <div class="features">
+            <h3>What you'll get:</h3>
+            <ul>
+                <li>Secure account protection</li>
+                <li>Personalized experience</li>
+                <li>Access to all features</li>
+                <li>24/7 support</li>
+            </ul>
+        </div>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" id="registerForm">
+            {% csrf_token %}
+            
+            <!-- Name Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first_name">First Name<span class="required">*</span></label>
+                    <input type="text" id="first_name" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name<span class="required">*</span></label>
+                    <input type="text" id="last_name" name="last_name" required>
+                </div>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username<span class="required">*</span></label>
+                <input type="text" id="username" name="username" required>
+                <span class="helptext">150 characters or fewer. Letters, digits and @/./+/-/_ only.</span>
+            </div>
+
+            
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address<span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password1">Password<span class="required">*</span></label>
+                <input type="password" id="password1" name="password1" required>
+                <div class="password-strength">
+                    <div class="password-strength-bar"></div>
+                </div>
+                <div class="strength-text"></div>
+                <div class="password-requirements">
+                    <strong>Password must contain:</strong>
+                    <ul>
+                        <li>At least 8 characters</li>
+                        <li>Mix of uppercase and lowercase letters</li>
+                        <li>At least one number</li>
+                        <li>At least one special character</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="password2">Confirm Password<span class="required">*</span></label>
+                <input type="password" id="password2" name="password2" required>
+                <span class="helptext">Enter the same password as before, for verification.</span>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                </label>
+            </div>
+
+            <a href = "{% url 'home' %}"><button type="submit">Create Account</button></a>
+        </form>
+
+        <div class="form-footer">
+            <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Password strength indicator
+        document.addEventListener('DOMContentLoaded', function() {
+            const password1 = document.getElementById('password1');
+            const password2 = document.getElementById('password2');
+            const strengthBar = document.querySelector('.password-strength');
+            const strengthBarFill = document.querySelector('.password-strength-bar');
+            const strengthText = document.querySelector('.strength-text');
+            
+            password1.addEventListener('input', function() {
+                const password = this.value;
+                
+                if (password.length === 0) {
+                    strengthBar.classList.remove('active');
+                    strengthText.classList.remove('active');
+                    return;
+                }
+                
+                strengthBar.classList.add('active');
+                strengthText.classList.add('active');
+                
+                let strength = 0;
+                
+                // Length check
+                if (password.length >= 8) strength++;
+                if (password.length >= 12) strength++;
+                
+                // Character variety
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+                if (/\d/.test(password)) strength++;
+                if (/[^a-zA-Z\d]/.test(password)) strength++;
+                
+                // Update UI
+                strengthBarFill.className = 'password-strength-bar';
+                strengthText.className = 'strength-text active';
+                
+                if (strength <= 2) {
+                    strengthBarFill.classList.add('strength-weak');
+                    strengthText.classList.add('weak');
+                    strengthText.textContent = 'Weak password';
+                } else if (strength <= 4) {
+                    strengthBarFill.classList.add('strength-medium');
+                    strengthText.classList.add('medium');
+                    strengthText.textContent = 'Medium password';
+                } else {
+                    strengthBarFill.classList.add('strength-strong');
+                    strengthText.classList.add('strong');
+                    strengthText.textContent = 'Strong password';
+                }
+            });
+
+            // Password confirmation validation
+            const form = document.getElementById('registerForm');
+            form.addEventListener('submit', function(e) {
+                if (password1.value !== password2.value) {
+                    e.preventDefault();
+                    alert('Passwords do not match!');
+                    password2.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
